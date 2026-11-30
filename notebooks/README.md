@@ -8,12 +8,25 @@ One Kaggle notebook per step. Each one reads its inputs from Hugging Face and wr
 | 01 | `01_data_prep.ipynb` | None | IU X-Ray CSVs | `iu_xray_clean.csv` | Done |
 | 02 | `02-build-index.ipynb` | T4 | Clean split, images | `retrieval/embeddings_all.npy`, `retrieval/faiss_train.index`, `retrieval/index_ids.csv` | Done |
 | 03 | `03-rag-pipeline.ipynb` | T4 | Embeddings, index, split | `retrieval/neighbours.json`, `predictions/preds_A_C_n100.csv` | Done |
-| 04 | `04_eval_metrics.ipynb` | None | Predictions CSV | `metrics/metrics_<condition>.json` | |
-| 05 | `05_zero_shot.ipynb` | T4 | Split, neighbours | `predictions/preds_A.csv`, `preds_C.csv`, `preds_R.csv` | |
-| 06 | `06_train_norag.ipynb` | T4 | Train split | adapter `llavamed_ft_norag` | |
-| 07 | `07_train_rag.ipynb` | T4 | Train split, neighbours | adapter `llavamed_ft_rag` | |
-| 08 | `08_eval_finetuned.ipynb` | T4 | Adapters, test split | `preds_B.csv`, `preds_D.csv`, `preds_Drand.csv`, K sweep | |
-| 09 | `09_analysis.ipynb` | None | All metrics | `results/` tables and figures | |
+| 04 | `04-fixes-and-enhancements.ipynb` | T4 | Split, embeddings, index, neighbours | `labels/chexbert_labels.csv`, `retrieval/neighbours_ldr.json`, `predictions/v2/preds_<condition>.csv`, `metrics/metrics_v2.csv`, `metrics/metrics_posthoc.csv` | Done |
+| 05 | `05_finetune_ldr.ipynb` | T4 | Train split, LDR neighbours | QLoRA adapter | Planned |
+
+### Notebook 04 at a glance
+
+| Cell | What it does | GPU |
+| --- | --- | --- |
+| 1 | Setup, HF access, `transformers` 5 shims, `N_TEST` and `CONDITIONS` | No |
+| 2 | Data, embeddings, FAISS index; clean retrieved context | No |
+| 3 | CheXbert labels for every report | Yes (short) |
+| 4 | Retrieval quality of the baseline | No |
+| 5–7 | Enhancement 1: label probes, LDR tuning on validation, LDR neighbours | No |
+| 8 | LLaVA-Med 4-bit + fixed generation (pad to square, length, cleaning) | Yes |
+| 9 | Enhancement 2: VCD + alpha = 0 check | Yes |
+| 10 | Diagnostic: real vs black image | Yes |
+| 11 | Generate all conditions (resumable) | Yes, about 2.4 h per greedy condition |
+| 12 | Evaluation: RadGraph F1, CheXbert F1, BLEU-4, ROUGE-L, bootstrap | Yes (scorers) |
+| 13 | Qualitative examples | No |
+| 14 | Post-hoc: concise rewriting, MBR and Verifier selection | Yes (scorers) |
 
 ## Kaggle setup for every notebook
 
