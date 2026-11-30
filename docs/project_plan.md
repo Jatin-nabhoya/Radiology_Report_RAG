@@ -1,5 +1,11 @@
 # Project plan
 
+## Revised plan (Nov 29)
+
+After the Nov 29 demo, week 3 was changed to: fix the demo pipeline, add two training-free enhancements (LDR, VCD), evaluate everything on the full test set, and write the Part 2 report. Done on Nov 30 (notebook 04). Fine-tuning (one QLoRA adapter with LDR references) follows only if GPU time remains before the final deadline.
+
+## Original plan
+
 Four weeks, final presentation around mid-December 2026.
 
 | Week | Dates | Goal | Done when |

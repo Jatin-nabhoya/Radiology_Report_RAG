@@ -1,0 +1,3 @@
+retriever,label_f1,top1_f1,abn_cover,mean_k
+baseline top-3,0.416,0.382,0.914,3.000
+LDR (Technique 1),0.448,0.447,0.642,2.886
