@@ -2,7 +2,6 @@
 
 Retrieval-augmented radiology report generation on IU X-Ray: BioViL-T + FAISS retrieval, LLaVA-Med v1.5 (Mistral-7B, 4-bit) generation, evaluated with RadGraph F1 and CheXbert F1.
 
-Part 2 of an MS Data Science capstone (University of New Haven, Fall 2026). Team: Jatin Nabhoya, Emiliano Vega.
 
 ## Headline result
 
